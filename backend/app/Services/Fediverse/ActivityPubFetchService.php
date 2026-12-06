@@ -21,7 +21,7 @@ class ActivityPubFetchService
     public function get(string $url): AbstractObject
     {
         Log::debug("[ActivityPubFetchService] URL: $url");
-        $this->urlValidation($url);
+        (new UrlService())->validate($url);
 
         try {
             $res = Http::withHeaders($this->headers($url))
@@ -60,12 +60,5 @@ class ActivityPubFetchService
             $instanceActor->key_id_url
         );
         return $headers;
-    }
-
-    private function urlValidation(string $url): void
-    {
-        if((new UrlService())->validate($url) === false) {
-            throw new \Exception('Wrong URL');
-        }
     }
 }

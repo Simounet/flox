@@ -197,7 +197,7 @@ class HttpSignature {
             && is_array($message['object'])
             && isset($message['object']['attributedTo'])
         ) {
-            $attributedTo = $message['object']['attributedTo'] ?? '';
+            $attributedTo = $message['object']['attributedTo'];
 
             if(parse_url($attributedTo, PHP_URL_HOST) !== $keyDomain) {
                 $this->log('[' . self::class . '] Wrong domain: ' . parse_url($attributedTo, PHP_URL_HOST) . ' !== ' . $keyDomain);
@@ -209,10 +209,6 @@ class HttpSignature {
             return false;
         }
         $actor = is_object($actor) ? $actor : (new ActivityPubFetchService())->get(strtok($keyId, '#'));
-        if(!$actor) {
-            $this->log('[' . self::class . '] Wrong actor');
-            return false;
-        }
 
         if(($actor->id ?? null) !== ($message['actor'] ?? null)) {
             $this->log('[' . self::class . '] keyId actor does not match message actor: ' . ($actor->id ?? 'null') . ' !== ' . ($message['actor'] ?? 'null'));

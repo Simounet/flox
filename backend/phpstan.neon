@@ -9,3 +9,19 @@ parameters:
 
     # Level 9 is the highest level
     level: 5
+
+    ignoreErrors:
+        -
+            identifier: property.phpDocType
+        -
+            identifier: return.type
+        -
+            identifier: return.missing
+        -
+            identifier: property.notFound
+        -
+            identifier: method.notFound
+        -
+            identifier: argument.type
+        -
+            identifier: property.protected

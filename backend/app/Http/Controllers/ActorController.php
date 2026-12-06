@@ -136,7 +136,7 @@ class ActorController
     private function resolveDeleteProfile(Delete $activity, Request $request): JsonResponse|Profile
     {
         $objectActivity = $activity->get('object');
-        if(!$objectActivity || ($objectActivity !== $activity->get('actor') && $objectActivity && !$this->isTombstone($activity))) {
+        if(!$objectActivity || ($objectActivity !== $activity->get('actor') && !$this->isTombstone($activity))) {
             $this->logInvalidState("[InboxActivity] " . $activity::class . ' invalid state', $request);
             return $this->httpFediverseResponse->get(Response::HTTP_OK);
         }
