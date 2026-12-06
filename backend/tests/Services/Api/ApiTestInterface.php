@@ -17,5 +17,7 @@ interface ApiTestInterface
   public function it_should_updated_item_user_updated_at();
   public function it_should_add_a_item_user_to_existing_item();
   public function add_a_movie_from_api();
+  public function add_a_movie_from_api_with_imdbid_only();
+  public function add_a_movie_from_api_with_tmdbid_only();
   public function mark_episode_seen_multiple_times_from_api();
 }

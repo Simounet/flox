@@ -113,6 +113,22 @@ class KodiApiTest extends TestCase implements ApiTestInterface
   }
 
   #[Test]
+  public function add_a_movie_from_api_with_imdbid_only() {
+      $fixture = 'kodi/movie.json';
+      $payload = $this->getPayload($this->apiFixtures($fixture));
+      $payload['ids'] = ["imdbId" => $payload['ids']['imdbId']];
+      $this->apiTestBase->add_a_movie_from_api_with_imdbid_only($fixture, self::API_URI, $payload);
+  }
+
+  #[Test]
+  public function add_a_movie_from_api_with_tmdbid_only() {
+      $fixture = 'kodi/movie.json';
+      $payload = $this->getPayload($this->apiFixtures($fixture));
+      $payload['ids'] = ["tmdbId" => $payload['ids']['tmdbId']];
+      $this->apiTestBase->add_a_movie_from_api($fixture, self::API_URI, $payload);
+  }
+
+  #[Test]
   public function mark_episode_seen_multiple_times_from_api() {
       $fixture = 'kodi/episode_seen.json';
       $this->apiTestBase->mark_episode_seen_multiple_times_from_api($fixture, self::API_URI, $this->getPayload($this->apiFixtures($fixture)));

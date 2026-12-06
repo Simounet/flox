@@ -77,11 +77,11 @@ class Kodi extends Api
 
   protected function getTmdbId(): ?int
   {
-    return $this->data['ids']['tmdbId'];
+    return $this->data['ids']['tmdbId'] ?? null;
   }
 
   protected function getImdbId(): ?string
   {
-    return $this->data['ids']['imdbId'];
+    return $this->data['ids']['imdbId'] ?? null;
   }
 }

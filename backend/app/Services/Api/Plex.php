@@ -88,7 +88,8 @@ class Plex extends Api
 
   protected function getTmdbId(): ?int
   {
-    return (int) $this->getGuidId('tmdb');
+    return $this->getGuidId('tmdb') ?
+        (int) $this->getGuidId('tmdb') : null;
   }
 
   protected function getImdbId(): ?string
@@ -96,14 +97,14 @@ class Plex extends Api
     return $this->getGuidId('imdb');
   }
 
-  private function getGuidId(string $provider): string|false
+  private function getGuidId(string $provider): ?string
   {
     $prefix = $provider . '://';
     $filteredGuid = array_filter($this->data['Metadata']['Guid'], function($guid) use ($prefix) {
       return strpos($guid['id'], $prefix) === 0;
     });
     if(count($filteredGuid) !== 1) {
-        return false;
+        return null;
     }
     $guid = array_pop($filteredGuid);
     return str_replace($prefix, '', $guid['id']);

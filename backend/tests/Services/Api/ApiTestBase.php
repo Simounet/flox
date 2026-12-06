@@ -269,12 +269,17 @@ class ApiTestBase extends TestCase
       $this->tmdbFixtures('movie/details'),
       $this->tmdbFixtures('movie/alternative_titles')
     );
+    $this->check_movie($apiUri, $data);
+  }
 
-    $this->assertEquals(0, ItemUser::count());
-
-    $response = $this->postJson($apiUri, $data);
-    $response->assertStatus(200);
-    $this->assertEquals(1, ItemUser::count());
+  public function add_a_movie_from_api_with_imdbid_only(string $fixture, string $apiUri, array $data)
+  {
+    $this->createGuzzleMock(
+      $this->tmdbFixtures('movie/find_by_id'),
+      $this->tmdbFixtures('movie/details'),
+      $this->tmdbFixtures('movie/alternative_titles')
+    );
+    $this->check_movie($apiUri, $data);
   }
 
   public function mark_episode_seen_multiple_times_from_api(string $fixture, string $apiUri, array $data)
@@ -290,6 +295,15 @@ class ApiTestBase extends TestCase
     $response = $this->postJson($apiUri, $data);
     $response->assertStatus(200);
     $this->assertEquals(1, ItemUser::count());
+
+    $response = $this->postJson($apiUri, $data);
+    $response->assertStatus(200);
+    $this->assertEquals(1, ItemUser::count());
+  }
+
+  protected function check_movie(string $apiUri, array $data)
+  {
+    $this->assertEquals(0, ItemUser::count());
 
     $response = $this->postJson($apiUri, $data);
     $response->assertStatus(200);

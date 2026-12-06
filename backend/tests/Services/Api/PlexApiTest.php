@@ -143,6 +143,28 @@ class PlexApiTest extends TestCase implements ApiTestInterface
   }
 
   #[Test]
+  public function add_a_movie_from_api_with_imdbid_only() {
+    $fixture = 'plex/movie.json';
+    $fixtureData = $this->apiFixtures($fixture);
+    $imdb = array_filter($fixtureData['Metadata']['Guid'], function($item) {
+        return str_starts_with(array_values($item)[0], 'imdb');
+    });
+    $fixtureData['Metadata']['Guid'] = $imdb;
+    $this->apiTestBase->add_a_movie_from_api_with_imdbid_only($fixture, self::API_URI, $this->getPayload(json_encode($fixtureData)));
+  }
+
+  #[Test]
+  public function add_a_movie_from_api_with_tmdbid_only() {
+    $fixture = 'plex/movie.json';
+    $fixtureData = $this->apiFixtures($fixture);
+    $tmdb = array_filter($fixtureData['Metadata']['Guid'], function($item) {
+        return str_starts_with(array_values($item)[0], 'tmdb');
+    });
+    $fixtureData['Metadata']['Guid'] = $tmdb;
+    $this->apiTestBase->add_a_movie_from_api($fixture, self::API_URI, $this->getPayload(json_encode($fixtureData)));
+  }
+
+  #[Test]
   public function mark_episode_seen_multiple_times_from_api() {
     $fixture = 'plex/episode_seen.json';
     $this->apiTestBase->mark_episode_seen_multiple_times_from_api($fixture, self::API_URI, $this->getPayload(json_encode($this->apiFixtures($fixture))));

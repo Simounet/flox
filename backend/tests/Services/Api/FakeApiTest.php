@@ -106,6 +106,16 @@ class FakeApiTest extends TestCase implements ApiTestInterface
   }
 
   #[Test]
+  public function add_a_movie_from_api_with_imdbid_only() {
+    self::expectnottoperformassertions();
+  }
+
+  #[Test]
+  public function add_a_movie_from_api_with_tmdbid_only() {
+    self::expectNotToPerformAssertions();
+  }
+
+  #[Test]
   public function mark_episode_seen_multiple_times_from_api() {
     self::expectNotToPerformAssertions();
   }
