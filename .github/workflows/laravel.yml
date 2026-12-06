@@ -25,6 +25,8 @@ jobs:
       run: cd backend && php artisan key:generate
     - name: Directory Permissions
       run: cd backend && chmod -R 777 storage bootstrap/cache
+    - name: Run PHPStan
+      run: cd backend && php ./vendor/bin/phpstan analyse --no-progress
     - name: Execute tests (Unit and Feature tests) via PHPUnit
       env:
         DB_CONNECTION: sqlite
